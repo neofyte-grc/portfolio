@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="What building a fictional IAM measurement model taught me about averages, missing data, and useful security reporting."><meta name="theme-color" content="#03090a"><title>A Good Percentage Can Hide the Work That Matters Most | Tommy Marshall</title><link rel="stylesheet" href="../styles.css?v=20261001-prod1"></head>
+<body><main class="article-shell"><a class="article-back" href="index.html">← BACK TO INSIGHTS</a><p class="article-kicker">FIELD NOTE 07 / IAM METRICS</p>
+<h1>A Good Percentage Can Hide the Work That Matters Most</h1><p class="article-deck">What building a fictional IAM measurement model taught me about averages, missing data, and useful security reporting.</p><div class="article-body">
+<p>A dashboard can show almost everything completed on time while the most consequential task is still waiting.</p>
+<p>That is the problem I kept returning to while developing the KPI, KRI, and Control Health Model for my self-directed From Framework to Workflow project. The case study designs identity and access management processes for Peachtree Logistics Group, a fictional logistics company. Building its measurement model pushed me to think beyond whether a number looked good. I needed to ask what the number would help someone decide.</p>
+<p>My operations background makes that question familiar. A daily completion total can be useful, but the remaining work still needs context. A routine delivery and a time-sensitive delivery do not become equally important just because both count as one item.</p>
+<h2>Start with the unfinished item</h2>
+<p>Consider a fictional reporting period with 100 termination events. Ninety-nine meet their access-removal deadlines. One does not, and the unresolved event includes a privileged account.</p>
+<p>The completion rate is 99 percent. The remaining exposure still needs attention.</p>
+<p>This example is an illustration, not a result from a deployed system. It shows why my project model reports overdue Critical accounts separately. The point is to preserve the information needed to respond, even when the overall percentage appears favorable.</p>
+<p>The useful follow-up is specific: which account remains active, what can it do, how long has it been overdue, and who is handling it? A summary can help organize attention, but it should leave a visible path to the underlying issue.</p>
+<h2>Read the denominator</h2>
+<p>I also learned to slow down around a metric's definition.</p>
+<p>In my model, the access-request timeliness calculation divides requests completed within the service target by total completed requests. That answers a reasonable question about finished work. It does not describe requests that remain open.</p>
+<p>Imagine a second fictional example: ten requests were completed on time, while five older requests remain unresolved. The completed-request measure could show 100 percent. A reader who assumes it covers every request would come away with the wrong picture.</p>
+<p>For that situation, I would want the completion measure beside an aged backlog: how many requests remain open, how long they have waited, and whether any involve elevated risk. Each view answers a different operational question.</p>
+<p>Before relying on a percentage, I want to understand the population, time window, exclusions, and source. Those details belong with the definition so another person can interpret the result consistently.</p>
+<h2>Give uncertainty a visible status</h2>
+<p>The model includes Green, Amber, Red, and Gray control-health ratings. Gray represents insufficient reliable information to determine health.</p>
+<p>That became one of the most useful design choices for me. Suppose an account inventory is unavailable or a source report omits a business application. Reporting no unmatched accounts would not establish that every account has an appropriate owner. The team may simply lack the records needed to find the exceptions.</p>
+<p>In my design, the next step is to identify the data gap and correct it. A favorable rating has to wait for adequate support. The model also gives prolonged Gray status a follow-up path, so uncertainty cannot sit indefinitely without attention.</p>
+<p>These ratings and thresholds are proposed rules for a fictional organization. They are not universal requirements or evidence that the controls have operated effectively.</p>
+<h2>Design the response alongside the measure</h2>
+<p>A threshold is more useful when its meaning is agreed before someone crosses it.</p>
+<p>My continuous-monitoring plan connects material failures to escalation, corrective action, and verification. An overdue Critical revocation receives attention outside the monthly reporting cycle. That design reflects a practical concern: the reporting calendar should not determine how long a serious issue waits.</p>
+<p>For a metric I am designing, I now ask four questions. What decision should it support? What could it hide? What would make its data unreliable? What action follows an unfavorable result?</p>
+<p>The answers help me distinguish a measure that describes activity from one that supports a useful decision.</p>
+<h2>A small exercise for career pivots</h2>
+<p>Choose one fictional workflow and write its metric in plain language. Add the formula, included population, exclusions, source, and reporting period. Then create three examples: a missed deadline, an incomplete source report, and an unresolved high-risk item inside an otherwise strong result.</p>
+<p>Ask whether a reader could recognize each condition from the report. If not, revise the report before adding more visual polish.</p>
+<p>This is measurement-design practice from a simulated portfolio project, not production monitoring or independent assurance. The lesson I am carrying forward is simple: make the unfinished work and the limits of the data visible enough that someone can act.</p>
+<p><a href="https://github.com/neofyte-grc/from-framework-to-workflow/blob/main/docs/18-kpi-kri-and-control-health-model.md">View the project artifact</a></p>
+<div class="article-rule"></div><p class="article-footer">Lessons From Building the Work — a series reflecting on self-directed GRC projects and practical operational experience.</p></div></main></body></html>
